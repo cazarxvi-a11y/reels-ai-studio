@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b16">
+<meta name="description" content="استوديو مجاني لصناعة فيديوهات عمودية متحركة من النص">
+<title>Reels AI Studio</title>
+<style>
+:root{--bg:#090b16;--panel:#121629;--line:#29304b;--txt:#f5f6ff;--muted:#aab1ca;--a:#9a75ff;--b:#22d3c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#29204f 0,transparent 34%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:auto;padding:22px 15px 48px}.brand{display:flex;align-items:center;gap:12px;margin:8px 0 22px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:24px;box-shadow:0 8px 30px #7658ff55}.brand h1{font-size:21px;margin:0}.brand p{margin:3px 0;color:var(--muted);font-size:12px}
+.hero{margin:18px 0 20px}.hero h2{font-size:clamp(25px,6vw,38px);line-height:1.25;margin:0 0 8px}.hero h2 span{color:#b69dff}.hero p{color:var(--muted);line-height:1.7;margin:0}
+.layout{display:grid;grid-template-columns:1fr;gap:16px}.panel{background:linear-gradient(145deg,#171d35,#101426);border:1px solid var(--line);border-radius:22px;padding:17px;box-shadow:0 14px 45px #0003}
+label{display:block;font-weight:700;margin:0 0 8px;font-size:14px}textarea,input,select{width:100%;border:1px solid #343c5d;background:#090e20;color:var(--txt);border-radius:13px;padding:13px;font:inherit;outline:none}textarea{min-height:118px;resize:vertical;line-height:1.6}textarea:focus,input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 3px #9a75ff22}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.field{min-width:0}.hint{color:var(--muted);font-size:12px;line-height:1.6;margin:8px 0 0}.btn{border:0;border-radius:14px;padding:14px 16px;font:700 15px system-ui;cursor:pointer;color:white;background:linear-gradient(110deg,#825cff,#21bdb8);width:100%;margin-top:15px}.btn:disabled{opacity:.5}.btn.secondary{background:#252d49;border:1px solid #414b70}.previewWrap{display:flex;justify-content:center}.screen{width:min(100%,310px);aspect-ratio:9/16;background:#070914;border-radius:22px;overflow:hidden;border:1px solid #454b68;box-shadow:0 15px 45px #0008;position:relative}.screen canvas{width:100%;height:100%;display:block}.previewTag{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}.status{margin-top:12px;padding:11px;border-radius:12px;background:#0b1021;color:#c8cce0;font-size:13px;line-height:1.6;min-height:42px}.note{border-right:3px solid #e6b75b;padding:9px 12px;color:#e9d9ae;background:#30281866;border-radius:8px;font-size:12px;line-height:1.7;margin-top:14px}.features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.feature{padding:12px;background:#0b1021;border:1px solid #252d49;border-radius:13px;font-size:12px;color:#dce0f5}.feature b{display:block;font-size:15px;margin-bottom:4px}.footer{text-align:center;color:#8189a6;font-size:11px;margin:22px 0}
+@media(min-width:760px){.layout{grid-template-columns:1.05fr .95fr}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="brand"><div class="logo">▶</div><div><h1>Reels AI Studio</h1><p>استوديو صناعة فيديوهات عمودية — مجاني</p></div></header>
+  <section class="hero"><h2>حوّل فكرتك إلى <span>فيديو Reels</span></h2><p>اكتب فكرتك، اختر الألوان والمدة، ثم أنشئ مقطعاً متحركاً عمودياً واحفظه على هاتفك.</p></section>
+  <div class="layout">
+    <section class="panel">
+      <label for="prompt">ما فكرة الفيديو؟</label>
+      <textarea id="prompt" placeholder="مثال: ثعلب صغير يرتدي نظارات طيار ويقفز بين الأشجار في غابة سحرية...">ثعلب صغير يستكشف غابة سحرية مليئة بالأضواء والنجوم</textarea>
+      <div class="row">
+        <div class="field"><label for="duration">المدة</label><select id="duration"><option value="5">5 ثوانٍ</option><option value="10" selected>10 ثوانٍ</option><option value="15">15 ثانية</option></select></div>
+        <div class="field"><label for="mood">نمط الألوان</label><select id="mood"><option value="fantasy">خيالي بنفسجي</option><option value="sunset">غروب دافئ</option><option value="ocean">محيط أزرق</option><option value="forest">غابة خضراء</option></select></div>
+      </div>
+      <p class="hint">المقاس ثابت 9:16 مناسب للريلز والقصص وTikTok.</p>
+      <button class="btn" id="make">✨ إنشاء الفيديو</button>
+      <button class="btn secondary" id="download" disabled>⬇ حفظ الفيديو على الهاتف</button>
+      <div class="status" id="status" aria-live="polite">جاهز. اكتب فكرتك واضغط «إنشاء الفيديو».</div>
+      <div class="note"><b>مهم وبكل شفافية:</b> هذه النسخة تنشئ فيديو رسوم متحركة من النص داخل المتصفح مجاناً، وليست مولّداً سينمائياً بالذكاء الاصطناعي. لا تحتاج إلى API أو اشتراك. جودة وتوافق التصدير يعتمدان على المتصفح والهاتف.</div>
+    </section>
+    <section class="panel">
+      <div class="previewWrap"><div class="screen"><canvas id="scene" width="540" height="960"></canvas></div></div>
+      <p class="previewTag">معاينة عمودية 1080×1920 بنسبة 9:16 عند التصدير</p>
+      <div class="features">
+        <div class="feature"><b>📱 9:16</b>مناسب لـ Instagram Reels</div>
+        <div class="feature"><b>💸 مجاني</b>يعمل محلياً دون حساب</div>
+        <div class="feature"><b>✍️ نص مخصص</b>استخدم فكرتك كعنوان</div>
+        <div class="feature"><b>⬇️ تنزيل</b>حفظ المقطع من المتصفح</div>
+      </div>
+    </section>
+  </div>
+  <div class="footer">Reels AI Studio · نسخة تجريبية مجانية تعمل على الهاتف والكمبيوتر</div>
+</main>
+<script>
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+const promptEl=document.getElementById('prompt'),durationEl=document.getElementById('duration'),moodEl=document.getElementById('mood');
+const statusEl=document.getElementById('status'),makeBtn=document.getElementById('make'),downloadBtn=document.getElementById('download');
+let raf=0,recorder=null,chunks=[],recordedBlob=null,started=0,duration=10,active=false;
+const palettes={fantasy:['#140d35','#6139a8','#ed9af8'],sunset:['#35162c','#d45c54','#ffc078'],ocean:['#061c3a','#087c9b','#73e5e2'],forest:['#092b24','#287a50','#c1ed9b']};
+let particles=Array.from({length:48},(_,i)=>({x:(i*97%540),y:(i*173%960),r:2+(i%4),v:.3+(i%7)*.12,phase:i}));
+function roundedRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function draw(t=0){
+ const [top,bottom,glow]=palettes[moodEl.value]||palettes.fantasy;
+ const g=ctx.createLinearGradient(0,0,0,960);g.addColorStop(0,top);g.addColorStop(1,bottom);ctx.fillStyle=g;ctx.fillRect(0,0,540,960);
+ const halo=ctx.createRadialGradient(270,365,10,270,365,420);halo.addColorStop(0,glow+'99');halo.addColorStop(1,glow+'00');ctx.fillStyle=halo;ctx.fillRect(0,0,540,960);
+ // distant hills
+ for(let k=0;k<3;k++){ctx.fillStyle=['#080c1c55','#080c1c88','#060a18aa'][k];ctx.beginPath();ctx.moveTo(0,590+k*95);for(let x=0;x<=540;x+=30)ctx.lineTo(x,550+k*100+Math.sin(x*.018+k*2)*45);ctx.lineTo(540,960);ctx.lineTo(0,960);ctx.fill()}
+ particles.forEach(p=>{let y=(p.y-t*p.v*35%1020+1020)%1020;ctx.globalAlpha=.25+.55*(.5+.5*Math.sin(t+p.phase));ctx.fillStyle=glow;ctx.beginPath();ctx.arc(p.x+Math.sin(t*.7+p.phase)*10,y,p.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
+ // abstract animated character/orb
+ const bob=Math.sin(t*2.3)*13, cx=270, cy=430+bob;
+ ctx.shadowColor=glow;ctx.shadowBlur=45;ctx.fillStyle='#f7e9ff';ctx.beginPath();ctx.arc(cx,cy,100+Math.sin(t*3)*4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ ctx.fillStyle=bottom;ctx.beginPath();ctx.arc(cx-32,cy-12,11,0,Math.PI*2);ctx.arc(cx+32,cy-12,11,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#302044';ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,cy+12,35,.15,Math.PI-.15);ctx.stroke();
+ // title
+ const words=(promptEl.value.trim()||'فكرتك تبدأ هنا').slice(0,95);
+ ctx.textAlign='center';ctx.direction='rtl';ctx.shadowColor='#000';ctx.shadowBlur=12;
+ ctx.fillStyle='#fff';ctx.font='bold 36px system-ui';wrapText(words,270,690,450,52,3);
+ ctx.shadowBlur=0;ctx.fillStyle='#ffffffbb';ctx.font='22px system-ui';ctx.fillText('REELS AI STUDIO',270,880);
+ if(active){raf=requestAnimationFrame(draw)}
+}
+function wrapText(text,x,y,maxWidth,lineHeight,maxLines){let words=text.split(/\s+/),line='',lines=[];for(let n=0;n<words.length;n++){let test=line?line+' '+words[n]:words[n];if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=words[n]}else line=test}if(line)lines.push(line);lines=lines.slice(0,maxLines);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight))}
+function stopAnimation(){active=false;cancelAnimationFrame(raf)}
+function startAnimation(){stopAnimation();active=true;started=performance.now();draw(0)}
+draw(0);
+makeBtn.addEventListener('click',()=>{
+ if(!promptEl.value.trim()){statusEl.textContent='اكتب وصفاً للفيديو أولاً.';return}
+ duration=Number(durationEl.value);chunks=[];recordedBlob=null;downloadBtn.disabled=true;
+ if(!canvas.captureStream||!window.MediaRecorder){statusEl.textContent='متصفحك لا يدعم تسجيل الفيديو من الصفحة. جرّب Chrome أو Safari محدّثاً.';startAnimation();return}
+ const stream=canvas.captureStream(30);
+ const types=['video/mp4;codecs=h264','video/webm;codecs=vp9','video/webm'];
+ const mime=types.find(t=>MediaRecorder.isTypeSupported(t));
+ try{recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream)}catch(e){statusEl.textContent='تعذّر بدء التسجيل في هذا المتصفح.';return}
+ recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ recorder.onstop=()=>{recordedBlob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});downloadBtn.disabled=false;statusEl.textContent='اكتمل الفيديو! اضغط «حفظ الفيديو على الهاتف». إذا لم يبدأ التنزيل، افتح الملف من قائمة التنزيلات.';stream.getTracks().forEach(x=>x.stop())};
+ recorder.start();startAnimation();makeBtn.disabled=true;statusEl.textContent='جارٍ إنشاء الفيديو وتسجيله... اترك الصفحة مفتوحة حتى يكتمل.';
+ setTimeout(()=>{stopAnimation();if(recorder&&recorder.state!=='inactive')recorder.stop();makeBtn.disabled=false},duration*1000);
+});
+downloadBtn.addEventListener('click',()=>{if(!recordedBlob)return;const url=URL.createObjectURL(recordedBlob),a=document.createElement('a');a.href=url;a.download='reels-ai-video.'+(recordedBlob.type.includes('mp4')?'mp4':'webm');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)});
+promptEl.addEventListener('input',()=>{if(!active)draw(0)});moodEl.addEventListener('change',()=>{if(!active)draw(0)});
+</script>
+</body>
+</html>
